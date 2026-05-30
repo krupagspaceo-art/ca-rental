@@ -1,0 +1,33 @@
+{
+  "name": "@car-rental/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -b",
+    "migrate": "node-pg-migrate up -m migrations -j ts --tsconfig tsconfig.json",
+    "migrate:test": "DATABASE_URL=$TEST_DATABASE_URL node-pg-migrate up -m migrations -j ts --tsconfig tsconfig.json",
+    "seed": "tsx scripts/seed.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@car-rental/shared-types": "*",
+    "argon2": "^0.40.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/pg": "^8.11.6",
+    "@types/supertest": "^6.0.2",
+    "node-pg-migrate": "^7.6.1",
+    "supertest": "^7.0.0",
+    "tsx": "^4.16.2",
+    "vitest": "^2.0.5"
+  }
+}
