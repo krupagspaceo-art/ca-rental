@@ -1,0 +1,21 @@
+{
+  "name": "car-rental-platform",
+  "private": true,
+  "workspaces": ["packages/*", "services/*"],
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit || tsc -b",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose -f infra/docker/docker-compose.yml up -d postgres",
+    "dev": "npm -w services/auth run migrate && npm -w services/auth run seed && npm -w services/auth run dev"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  }
+}
