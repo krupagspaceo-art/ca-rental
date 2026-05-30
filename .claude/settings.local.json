@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npm install *)",
       "Bash(git add *)",
-      "Bash(npm -w @car-rental/shared-types run build)"
+      "Bash(npm -w @car-rental/shared-types run build)",
+      "Bash(git commit *)",
+      "Bash(psql *)"
     ]
   }
 }
