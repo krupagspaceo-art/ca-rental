@@ -23,7 +23,13 @@
       "Bash(ls vitest.config.* vitest.workspace.*)",
       "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth tests/auth.integration.test.ts)",
       "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth tests/auth.integration.test.ts --reporter=verbose)",
-      "Bash(git reset *)"
+      "Bash(git reset *)",
+      "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth tests/tenant-isolation.test.ts --reporter=verbose)",
+      "Bash(npm -w @car-rental/auth run seed)",
+      "Bash(npm run *)",
+      "Bash(psql postgres://sotsys046@localhost:5432/car_rental_test -c \"TRUNCATE refresh_token, customer, staff_user, provider RESTART IDENTITY CASCADE;\")",
+      "Bash(npm test *)",
+      "Read(//tmp/**)"
     ]
   }
 }
