@@ -19,6 +19,9 @@ const baseStaff = () => ({
 });
 
 beforeAll(async () => {
+  // Start from a clean slate so the suite is repeatable across runs — a leftover
+  // 'demo-it' provider from a prior run would otherwise violate the unique slug.
+  await truncateAll();
   const { rows } = await testPool.query<{ id: string }>(
     "INSERT INTO provider (name, slug, default_locale) VALUES ('Demo','demo-it','en') RETURNING id",
   );
