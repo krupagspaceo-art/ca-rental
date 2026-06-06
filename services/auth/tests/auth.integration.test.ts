@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import request from 'supertest';
 import { testPool, truncateAll } from './helpers/db.js';
 import { createApp } from '../src/app.js';
@@ -16,16 +16,6 @@ const baseStaff = () => ({
   role: 'staff',
   firstName: 'Sam',
   lastName: 'Staff',
-});
-
-beforeAll(async () => {
-  // Start from a clean slate so the suite is repeatable across runs — a leftover
-  // 'demo-it' provider from a prior run would otherwise violate the unique slug.
-  await truncateAll();
-  const { rows } = await testPool.query<{ id: string }>(
-    "INSERT INTO provider (name, slug, default_locale) VALUES ('Demo','demo-it','en') RETURNING id",
-  );
-  providerId = rows[0]!.id;
 });
 
 beforeEach(async () => {

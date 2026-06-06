@@ -2,8 +2,8 @@ import { pool } from '../src/db/client.js';
 import { hashPassword } from '../src/lib/password.js';
 
 const main = async (): Promise<void> => {
-  const existing = await pool.query("SELECT id FROM provider WHERE slug = 'demo'");
-  let providerId = existing.rows[0]?.id as string | undefined;
+  const existing = await pool.query<{ id: string }>("SELECT id FROM provider WHERE slug = 'demo'");
+  let providerId = existing.rows[0]?.id;
   if (!providerId) {
     const p = await pool.query<{ id: string }>(
       "INSERT INTO provider (name, slug, default_locale) VALUES ('Demo Rentals','demo','en') RETURNING id",
@@ -18,7 +18,7 @@ const main = async (): Promise<void> => {
     [providerId, hash],
   );
   // eslint-disable-next-line no-console
-  console.log(`Seeded provider ${providerId} with owner@demo.test / Passw0rd!`);
+  console.log(`Seeded provider ${providerId} with staff user owner@demo.test`);
   await pool.end();
 };
 
