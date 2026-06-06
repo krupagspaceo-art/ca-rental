@@ -5,7 +5,20 @@
       "Bash(git add *)",
       "Bash(npm -w @car-rental/shared-types run build)",
       "Bash(git commit *)",
-      "Bash(psql *)"
+      "Bash(psql *)",
+      "Bash(npm -w @car-rental/auth exec tsc -b --noEmit)",
+      "Bash(node_modules/.bin/node-pg-migrate --version)",
+      "Bash(ls services/auth/node_modules/.bin/node-pg-migrate)",
+      "Bash(ls node_modules/.bin/node-pg-migrate)",
+      "Bash(node_modules/.bin/node-pg-migrate --help)",
+      "Bash(npm -w @car-rental/auth exec vitest run tests/unit/jwt.test.ts)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npm -w @car-rental/auth exec -- vitest run tests/unit/password.test.ts tests/unit/jwt.test.ts)",
+      "Bash(npm -w @car-rental/auth exec tsc -b)",
+      "Bash(echo \"TSC EXIT: $?\")",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(cat services/auth/src/db/client.ts)",
+      "Bash(ls services/auth/migrations)"
     ]
   }
 }
