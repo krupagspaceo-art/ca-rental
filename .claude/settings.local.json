@@ -18,7 +18,12 @@
       "Bash(echo \"TSC EXIT: $?\")",
       "Bash(echo \"EXIT=$?\")",
       "Bash(cat services/auth/src/db/client.ts)",
-      "Bash(ls services/auth/migrations)"
+      "Bash(ls services/auth/migrations)",
+      "Bash(ls services/auth/vitest.config.* services/auth/vite.config.*)",
+      "Bash(ls vitest.config.* vitest.workspace.*)",
+      "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth tests/auth.integration.test.ts)",
+      "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth tests/auth.integration.test.ts --reporter=verbose)",
+      "Bash(git reset *)"
     ]
   }
 }
