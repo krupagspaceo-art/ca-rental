@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -b",
-    "migrate": "node-pg-migrate up -m migrations -j ts --tsconfig tsconfig.json",
-    "migrate:test": "DATABASE_URL=$TEST_DATABASE_URL node-pg-migrate up -m migrations -j ts --tsconfig tsconfig.json",
+    "migrate": "node-pg-migrate up -m migrations --tsx",
+    "migrate:test": "node-pg-migrate up -m migrations --tsx -d TEST_DATABASE_URL",
     "seed": "tsx scripts/seed.ts",
     "test": "vitest run"
   },
