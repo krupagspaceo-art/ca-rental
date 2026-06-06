@@ -127,7 +127,11 @@ export const authService = {
       throw new AuthError(ErrorCode.INVALID_TOKEN, 'Invalid token', 401);
     }
     if (row.revoked_at || row.replaced_by_token_hash) {
-      // reuse detected → revoke entire chain
+      // Reuse of an already-rotated token → revoke all of the user's sessions.
+      // This catches the sequential-reuse threat (stolen token used later). A
+      // concurrent double-use of the same token is NOT detected here (rotation
+      // is non-transactional); transactional conditional-claim rotation is
+      // deferred to the auth-hardening slice.
       await refreshTokenRepo.revokeChain(db, row.user_id);
       throw new AuthError(ErrorCode.INVALID_TOKEN, 'Invalid token', 401);
     }
@@ -141,6 +145,8 @@ export const authService = {
   },
 
   async logout(db: Db, userId: string): Promise<void> {
+    // Global logout: revokes every active session for the user (no per-device
+    // session families in this slice). Per-device logout is a hardening-slice item.
     await refreshTokenRepo.revokeChain(db, userId);
   },
 
