@@ -45,6 +45,12 @@ describe('POST /register', () => {
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');
   });
+
+  it('rejects an unknown provider (400)', async () => {
+    const res = await register({ ...baseStaff(), providerId: '00000000-0000-0000-0000-000000000000' });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
 });
 
 describe('POST /login', () => {

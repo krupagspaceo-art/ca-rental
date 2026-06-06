@@ -80,8 +80,13 @@ export const authService = {
       });
       return { userId: row.id };
     } catch (e) {
-      if (e instanceof Error && 'code' in e && (e as { code: string }).code === '23505') {
+      const code = e instanceof Error && 'code' in e ? (e as { code: string }).code : undefined;
+      if (code === '23505') {
         throw new AuthError(ErrorCode.EMAIL_ALREADY_REGISTERED, 'Email already registered', 409);
+      }
+      if (code === '23503') {
+        // FK violation: the body referenced a provider that doesn't exist — a client error, not a 500.
+        throw new AuthError(ErrorCode.VALIDATION_ERROR, 'Unknown provider', 400);
       }
       throw e;
     }
