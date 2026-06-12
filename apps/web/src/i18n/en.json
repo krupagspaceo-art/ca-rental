@@ -1,0 +1,38 @@
+{
+  "app": { "title": "Demo Rentals", "tagline": "Manage your fleet, bookings, and handovers." },
+  "lang": { "en": "EN", "ar": "ع" },
+  "login": {
+    "heading": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Create one"
+  },
+  "register": {
+    "heading": "Create account",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Sign in"
+  },
+  "signedIn": { "as": "Signed in as {{name}}", "logout": "Log out" },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Invalid email or password.",
+    "EMAIL_ALREADY_REGISTERED": "That email is already registered.",
+    "VALIDATION_ERROR": "Please check the form and try again.",
+    "INVALID_TOKEN": "Your session has expired. Please sign in again.",
+    "USER_NOT_FOUND": "Account not found.",
+    "NETWORK_ERROR": "Couldn't reach the server. Check your connection.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  }
+}
