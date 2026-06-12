@@ -7,6 +7,7 @@ import { loginSchema } from '../schemas/auth.schemas';
 import { Field } from '../components/Field';
 import { AuthLayout } from '../components/AuthLayout';
 import { SignedIn } from '../components/SignedIn';
+import { SocialButtons } from '../components/SocialButtons';
 import styles from './LoginPage.module.css';
 
 export function LoginPage() {
@@ -89,6 +90,7 @@ export function LoginPage() {
           {t('login.submit')}
         </button>
       </form>
+      <SocialButtons />
       <p className={styles.alt}>
         {t('login.noAccount')}{' '}
         <Link to="/register" data-testid="link-to-register">

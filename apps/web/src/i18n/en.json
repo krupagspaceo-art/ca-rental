@@ -2,6 +2,12 @@
   "app": { "title": "Demo Rentals", "tagline": "Manage your fleet, bookings, and handovers." },
   "lang": { "en": "EN", "ar": "ع" },
   "common": { "showPassword": "Show password", "hidePassword": "Hide password" },
+  "social": {
+    "orWith": "or sign in with",
+    "google": "Sign in with Google",
+    "apple": "Sign in with Apple",
+    "comingSoon": "Social sign-in is coming soon."
+  },
   "login": {
     "heading": "Sign in",
     "welcome": "Welcome back",

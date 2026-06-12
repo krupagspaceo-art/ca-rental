@@ -1,0 +1,44 @@
+.wrap {
+  margin-block-start: 1.5rem;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid var(--cr-border, #cbd5e1);
+}
+.dividerText {
+  padding-inline: 0.75rem;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.25rem;
+  block-size: 3rem;
+  border: 1px solid var(--cr-border, #cbd5e1);
+  border-radius: 0.625rem;
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #f8fafc;
+}
+.note {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.8125rem;
+  margin-block-start: 0.75rem;
+}
