@@ -1,0 +1,30 @@
+.heading {
+  font-size: 1.5rem;
+  margin-block-end: 1.5rem;
+}
+.submit {
+  inline-size: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--cr-accent, #2563eb);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.formError {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-block: 0 1rem;
+}
+.alt {
+  margin-block-start: 1.5rem;
+  font-size: 0.875rem;
+}
+.loading {
+  min-block-size: 100vh;
+}
