@@ -1,0 +1,11 @@
+.toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.toggle button {
+  border: 1px solid var(--cr-border, #cbd5e1);
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}

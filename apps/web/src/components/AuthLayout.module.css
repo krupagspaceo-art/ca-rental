@@ -1,0 +1,28 @@
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-block-size: 100vh;
+}
+.formArea {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+.toggleRow {
+  display: flex;
+  justify-content: flex-end;
+}
+.formInner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-inline-size: 22rem;
+  margin-inline: auto;
+  inline-size: 100%;
+}
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
