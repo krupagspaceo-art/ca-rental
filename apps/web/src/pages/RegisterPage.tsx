@@ -50,12 +50,17 @@ export function RegisterPage() {
 
   return (
     <AuthLayout>
-      <h2 className={styles.heading}>{t('register.heading')}</h2>
+      <div className={styles.header}>
+        <p className={styles.brand}>{t('app.title')}</p>
+        <h1 className={styles.welcome}>{t('register.welcome')}</h1>
+        <p className={styles.subtitle}>{t('register.subtitle')}</p>
+      </div>
       <form onSubmit={onSubmit} noValidate>
         <Field
           id="register-firstName"
           testId="register-firstName"
           label={t('register.firstName')}
+          placeholder={t('register.firstNamePlaceholder')}
           autoComplete="given-name"
           value={firstName}
           onChange={setFirstName}
@@ -65,6 +70,7 @@ export function RegisterPage() {
           id="register-lastName"
           testId="register-lastName"
           label={t('register.lastName')}
+          placeholder={t('register.lastNamePlaceholder')}
           autoComplete="family-name"
           value={lastName}
           onChange={setLastName}
@@ -76,6 +82,7 @@ export function RegisterPage() {
           type="email"
           autoComplete="email"
           label={t('register.email')}
+          placeholder={t('register.emailPlaceholder')}
           value={email}
           onChange={setEmail}
           error={fieldErrors.email}
@@ -86,6 +93,7 @@ export function RegisterPage() {
           type="password"
           autoComplete="new-password"
           label={t('register.password')}
+          placeholder={t('register.passwordPlaceholder')}
           value={password}
           onChange={setPassword}
           error={fieldErrors.password}

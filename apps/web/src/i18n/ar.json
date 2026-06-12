@@ -1,20 +1,31 @@
 {
   "app": { "title": "ديمو لتأجير السيارات", "tagline": "أدِر أسطولك وحجوزاتك وعمليات التسليم." },
   "lang": { "en": "EN", "ar": "ع" },
+  "common": { "showPassword": "إظهار كلمة المرور", "hidePassword": "إخفاء كلمة المرور" },
   "login": {
     "heading": "تسجيل الدخول",
+    "welcome": "مرحبًا بعودتك",
+    "subtitle": "سجّل الدخول للوصول إلى لوحتك",
     "email": "البريد الإلكتروني",
+    "emailPlaceholder": "أدخل البريد الإلكتروني",
     "password": "كلمة المرور",
+    "passwordPlaceholder": "أدخل كلمة المرور",
     "submit": "تسجيل الدخول",
     "noAccount": "ليس لديك حساب؟",
-    "registerLink": "أنشئ حسابًا"
+    "registerLink": "إنشاء حساب"
   },
   "register": {
     "heading": "إنشاء حساب",
+    "welcome": "أنشئ حسابك",
+    "subtitle": "سجّل لإدارة أسطولك",
     "firstName": "الاسم الأول",
+    "firstNamePlaceholder": "أدخل الاسم الأول",
     "lastName": "اسم العائلة",
+    "lastNamePlaceholder": "أدخل اسم العائلة",
     "email": "البريد الإلكتروني",
+    "emailPlaceholder": "أدخل البريد الإلكتروني",
     "password": "كلمة المرور",
+    "passwordPlaceholder": "أنشئ كلمة مرور",
     "submit": "إنشاء حساب",
     "haveAccount": "لديك حساب بالفعل؟",
     "loginLink": "تسجيل الدخول"

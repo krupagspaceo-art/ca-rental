@@ -1,20 +1,31 @@
 {
   "app": { "title": "Demo Rentals", "tagline": "Manage your fleet, bookings, and handovers." },
   "lang": { "en": "EN", "ar": "ع" },
+  "common": { "showPassword": "Show password", "hidePassword": "Hide password" },
   "login": {
     "heading": "Sign in",
-    "email": "Email",
+    "welcome": "Welcome back",
+    "subtitle": "Log in to access your dashboard",
+    "email": "Email address",
+    "emailPlaceholder": "Enter email address",
     "password": "Password",
+    "passwordPlaceholder": "Enter password",
     "submit": "Sign in",
     "noAccount": "Don't have an account?",
-    "registerLink": "Create one"
+    "registerLink": "Create Account"
   },
   "register": {
     "heading": "Create account",
+    "welcome": "Create your account",
+    "subtitle": "Sign up to manage your fleet",
     "firstName": "First name",
+    "firstNamePlaceholder": "Enter first name",
     "lastName": "Last name",
-    "email": "Email",
+    "lastNamePlaceholder": "Enter last name",
+    "email": "Email address",
+    "emailPlaceholder": "Enter email address",
     "password": "Password",
+    "passwordPlaceholder": "Create a password",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
     "loginLink": "Sign in"

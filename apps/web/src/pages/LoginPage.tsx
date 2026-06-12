@@ -47,7 +47,11 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <h2 className={styles.heading}>{t('login.heading')}</h2>
+      <div className={styles.header}>
+        <p className={styles.brand}>{t('app.title')}</p>
+        <h1 className={styles.welcome}>{t('login.welcome')}</h1>
+        <p className={styles.subtitle}>{t('login.subtitle')}</p>
+      </div>
       <form onSubmit={onSubmit} noValidate>
         <Field
           id="login-email"
@@ -55,6 +59,7 @@ export function LoginPage() {
           type="email"
           autoComplete="email"
           label={t('login.email')}
+          placeholder={t('login.emailPlaceholder')}
           value={email}
           onChange={setEmail}
           error={fieldErrors.email}
@@ -65,6 +70,7 @@ export function LoginPage() {
           type="password"
           autoComplete="current-password"
           label={t('login.password')}
+          placeholder={t('login.passwordPlaceholder')}
           value={password}
           onChange={setPassword}
           error={fieldErrors.password}

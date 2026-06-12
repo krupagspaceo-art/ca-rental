@@ -1,16 +1,38 @@
-.heading {
-  font-size: 1.5rem;
-  margin-block-end: 1.5rem;
+.header {
+  text-align: center;
+  margin-block-end: 2rem;
+}
+.brand {
+  color: var(--cr-accent, #2563eb);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: 1rem;
+  margin: 0 0 1.25rem;
+}
+.welcome {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 0.375rem;
+}
+.subtitle {
+  color: #64748b;
+  font-size: 0.9375rem;
+  margin: 0;
 }
 .submit {
   inline-size: 100%;
-  padding: 0.75rem;
+  margin-block-start: 0.5rem;
+  padding: 0.875rem;
   border: none;
-  border-radius: 0.5rem;
-  background: var(--cr-accent, #2563eb);
+  border-radius: 0.625rem;
+  background: #0f172a;
   color: #fff;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+}
+.submit:hover:not(:disabled) {
+  background: #1e293b;
 }
 .submit:disabled {
   opacity: 0.6;
@@ -24,6 +46,8 @@
 .alt {
   margin-block-start: 1.5rem;
   font-size: 0.875rem;
+  text-align: center;
+  color: #64748b;
 }
 .loading {
   min-block-size: 100vh;
