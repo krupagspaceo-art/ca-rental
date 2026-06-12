@@ -5,9 +5,12 @@
   min-block-size: 100%;
   padding: 2.5rem;
   color: #fff;
-  background:
-    linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(15, 23, 42, 0.85)),
-    radial-gradient(circle at 30% 30%, #3b82f6, #0f172a);
+  background-image:
+    linear-gradient(0deg, rgba(15, 23, 42, 0.85), rgba(37, 99, 235, 0.25) 60%, rgba(15, 23, 42, 0.2)),
+    url('../assets/brand-car.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .overlay {
   max-inline-size: 24rem;
