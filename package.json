@@ -1,7 +1,7 @@
 {
   "name": "car-rental-platform",
   "private": true,
-  "workspaces": ["packages/*", "services/*"],
+  "workspaces": ["packages/*", "services/*", "apps/*"],
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc -b --noEmit || tsc -b",

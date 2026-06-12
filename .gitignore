@@ -7,3 +7,7 @@ coverage/
 
 # Visual brainstorming companion
 .superpowers/
+
+playwright-report/
+test-results/
+.playwright/
