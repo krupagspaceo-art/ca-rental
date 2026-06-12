@@ -1,0 +1,21 @@
+:root {
+  --cr-accent: #2563eb;
+  --cr-border: #cbd5e1;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  block-size: 100%;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: #0f172a;
+}
