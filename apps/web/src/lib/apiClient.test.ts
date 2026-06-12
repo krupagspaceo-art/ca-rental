@@ -1,10 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import {
-  apiClient,
-  setAccessToken,
-  setOnSessionExpired,
-  getAccessToken,
-} from './apiClient';
+import { apiClient, setAccessToken, setOnSessionExpired, getAccessToken } from './apiClient';
 import { getRefreshToken, setRefreshToken } from '../auth/tokenStorage';
 
 const jsonRes = (status: number, body: unknown): Response =>
@@ -33,7 +28,9 @@ describe('apiClient', () => {
   it('maps an error envelope to { error }', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(jsonRes(401, { error: { code: 'INVALID_CREDENTIALS', message: 'no' } })),
+      vi
+        .fn()
+        .mockResolvedValue(jsonRes(401, { error: { code: 'INVALID_CREDENTIALS', message: 'no' } })),
     );
     const res = await apiClient.post('/auth/login', { email: 'a', password: 'b' });
     expect(res).toEqual({ error: { code: 'INVALID_CREDENTIALS', message: 'no' } });
@@ -45,7 +42,9 @@ describe('apiClient', () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(jsonRes(401, { error: { code: 'INVALID_TOKEN', message: 'x' } })) // original
-      .mockResolvedValueOnce(jsonRes(200, { data: { accessToken: 'fresh', refreshToken: 'refresh-2' } })) // refresh
+      .mockResolvedValueOnce(
+        jsonRes(200, { data: { accessToken: 'fresh', refreshToken: 'refresh-2' } }),
+      ) // refresh
       .mockResolvedValueOnce(jsonRes(200, { data: { user: { id: 'u1' } } })); // retry
     vi.stubGlobal('fetch', fetchMock);
 

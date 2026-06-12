@@ -18,7 +18,12 @@ export const setOnSessionExpired = (cb: (() => void) | null): void => {
 
 type Method = 'GET' | 'POST';
 
-const rawFetch = (method: Method, path: string, body: unknown, auth: boolean): Promise<Response> => {
+const rawFetch = (
+  method: Method,
+  path: string,
+  body: unknown,
+  auth: boolean,
+): Promise<Response> => {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
   return fetch(`${config.apiBaseUrl}${path}`, {

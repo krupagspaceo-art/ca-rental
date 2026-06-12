@@ -34,6 +34,7 @@ describe('registerSchema', () => {
       password: 'short',
     });
     expect(r.success).toBe(false);
-    if (!r.success) expect(r.error.issues.some((i) => i.message === 'validation.passwordMin')).toBe(true);
+    if (!r.success)
+      expect(r.error.issues.some((i) => i.message === 'validation.passwordMin')).toBe(true);
   });
 });
