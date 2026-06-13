@@ -10,19 +10,13 @@ This document is the single source of truth for _how_ we build this product. Rea
 - `.claude/rules/frontend.md` → `apps/**` (React conventions, i18n + RTL)
 - `.claude/rules/testing.md` → tests & `*.{test,spec}.*` (unit/integration/e2e, Playwright)
 
-Reference material lives in `docs/`: [feature inventory](docs/feature-inventory.md), [architecture](docs/architecture.md).
+Reference material lives in `docs/`: [feature inventory](docs/feature-inventory.md), [architecture](docs/architecture.md), [project notes](docs/project-notes.md) (overview facts, local-dev setup, open questions).
 
 ---
 
 ## 1. Project Overview
 
-- **Client:** Nael Mattar
-- **Type:** Mobile + Web-based white-label car rental platform
-- **SOW reference:** `Space-O_Car_Rental_Platform_Key_Features_(SOW)_Information_07-08-2025.docx 1.pdf`
-- **Versioning baseline:** SOW v1.0 (2025-08-07)
-- **Primary differentiator:** OTP-based lock box for keyless vehicle handover — no physical key exchange at pickup
-- **Languages:** Arabic + English (RTL must work end-to-end)
-- **Deployment model:** White-label — each service provider gets their own branded build/tenant
+A **white-label, OTP-driven car rental platform** (customer mobile app + service-provider web dashboard). Key differentiator: an **OTP-based lock box** for keyless vehicle handover. Bilingual **Arabic + English (RTL end-to-end)**. Each provider is a separate tenant. Full facts in [`docs/project-notes.md`](docs/project-notes.md).
 
 ### What we are NOT building
 
@@ -169,16 +163,7 @@ Backend, frontend, and testing specifics load via `.claude/rules/` when you open
 
 ---
 
-## 10. Environment & Local Development
-
-- `.env.example` documents every required variable.
-- `docker-compose.yml` brings up Postgres, Redis (if used), and a localstack/Stripe mock for offline dev.
-- Seed scripts create: one provider, two branches, a small fleet, one test customer.
-- Local URLs and credentials are configured in `playwright.config.ts` / `.env`. Always confirm exact URL and credentials with the user before running tests against any deployed environment.
-
----
-
-## 11. Definition of Done
+## 10. Definition of Done
 
 A change is done when **all** of these hold:
 
@@ -196,21 +181,7 @@ If you cannot tick a box, say so explicitly — don't claim done.
 
 ---
 
-## 12. Open Questions / Decisions To Make
-
-Track these here as they're answered. Don't silently pick a side.
-
-- [ ] Mobile framework: **React Native** (default) vs Flutter — confirm with client.
-- [ ] Primary DB: **PostgreSQL** (default) vs MongoDB — confirm before schema work begins.
-- [ ] Specific local payment gateway(s) required for the launch market.
-- [ ] Lock box hardware vendor / API contract for OTP provisioning.
-- [ ] SMS provider in the target region (Twilio vs local SMS gateway).
-- [ ] Tax/VAT handling rules per provider locale.
-- [ ] Data residency requirements (does data have to stay in a specific region?).
-
----
-
-## 13. Working With Claude On This Project
+## 11. Working With Claude On This Project
 
 - Before writing code that touches **bookings, payments, OTP, or auth**, propose a short plan and wait for confirmation.
 - Before running tests against any web/mobile environment, **confirm the exact URL and credentials** with the user (per `/Users/sotsys046/CLAUDE.md`).
