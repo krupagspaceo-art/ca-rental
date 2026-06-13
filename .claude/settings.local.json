@@ -29,7 +29,34 @@
       "Bash(npm run *)",
       "Bash(psql postgres://sotsys046@localhost:5432/car_rental_test -c \"TRUNCATE refresh_token, customer, staff_user, provider RESTART IDENTITY CASCADE;\")",
       "Bash(npm test *)",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(node --env-file=services/auth/.env node_modules/vitest/vitest.mjs run --root services/auth)",
+      "Bash(export CLAUDE_CODE_TMPDIR=/tmp 2)",
+      "Bash(cd \"/Users/sotsys046/Claude/Traning session/Car Rental\")",
+      "Bash(grep -rnw \"any\" services/auth/tests/auth.integration.test.ts services/auth/tests/tenant-isolation.test.ts services/auth/scripts/seed.ts)",
+      "Bash(echo \"TYPECHECK_EXIT=$?\")",
+      "Bash(echo \"BUILD_EXIT=$?\")",
+      "Bash(export TEST_DATABASE_URL=\"postgres://sotsys046@localhost:5432/car_rental_test\")",
+      "Bash(npm -w @car-rental/auth run test)",
+      "Bash(npm audit *)",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const j=JSON.parse\\(d\\); Object.entries\\(j.vulnerabilities||{}\\).forEach\\(\\([k,v]\\)=>console.log\\(v.severity, k, '->', v.isDirect\\)\\)\")",
+      "Bash(git *)",
+      "Bash(npm -w @car-rental/web run build)",
+      "Bash(npm -w @car-rental/web run test -- apiClient)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'let s=\"\";process.stdin.on(\"data\",d=>s+=d).on(\"end\",()=>{try{const j=JSON.parse(s);const f=(j.tool_input&&j.tool_input.file_path)||(j.tool_response&&j.tool_response.filePath);if(f)require(\"child_process\").execFileSync(\"npx\",[\"prettier\",\"--write\",\"--ignore-unknown\",f],{stdio:\"ignore\"})}catch(e){}})'",
+            "statusMessage": "Formatting with Prettier..."
+          }
+        ]
+      }
     ]
   }
 }
